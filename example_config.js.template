@@ -1,0 +1,377 @@
+// Template configuration file for analytics-free.js
+// Replace the placeholder values with your actual configuration
+// 
+// IMPORTANT: This is a template - do not commit your actual API keys or identifiers!
+// Copy this file to example_config.js and fill in your real values
+
+{
+    "_lastModified": "2025-08-01T10:04:22.245Z",
+    "integrations": {
+        "Visual Website Optimizer": {
+            "accountId": "",
+            "experimentNonInteraction": false,
+            "isSpa": false,
+            "libraryTolerance": 2500,
+            "listen": true,
+            "replay": true,
+            "settingsTolerance": 2000,
+            "trackOnlyAbExperiments": false,
+            "useAsyncSmartCode": false,
+            "useExistingJQuery": false,
+            "versionSettings": {
+                "version": "2.4.11",
+                "componentTypes": [
+                    "browser"
+                ]
+            },
+            "type": "browser",
+            "bundlingStatus": "bundled"
+        },
+        "Amplitude": {
+            "apiKey": "YOUR_APIKEY_HERE",
+            "batchEvents": false,
+            "deviceIdFromUrlParam": false,
+            "eventUploadPeriodMillis": 30000,
+            "eventUploadThreshold": 30,
+            "forceHttps": false,
+            "groupTypeTrait": "",
+            "groupValueTrait": "",
+            "mapQueryParams": {},
+            "saveParamsReferrerOncePerSession": true,
+            "trackAllPages": false,
+            "trackAllPagesV2": false,
+            "trackCategorizedPages": true,
+            "trackGclid": true,
+            "trackNamedPages": true,
+            "trackReferrer": true,
+            "trackRevenuePerProduct": false,
+            "trackSessionEvents": false,
+            "trackUtmProperties": true,
+            "useCustomAmplitudeProperties": false,
+            "useLogRevenueV2": false,
+            "versionSettings": {
+                "version": "3.3.3",
+                "componentTypes": [
+                    "browser",
+                    "ios",
+                    "android",
+                    "server"
+                ]
+            },
+            "type": "browser",
+            "bundlingStatus": "bundled"
+        },
+        "HubSpot": {
+            "enableEuropeanDataCenter": false,
+            "loadFormsSdk": false,
+            "portalId": "YOUR_PORTALID_HERE",
+            "versionSettings": {
+                "version": "2.2.5",
+                "componentTypes": [
+                    "browser",
+                    "server"
+                ]
+            },
+            "type": "browser",
+            "bundlingStatus": "bundled"
+        },
+        "Google Analytics": {
+            "anonymizeIp": false,
+            "classic": false,
+            "contentGroupings": {},
+            "dimensions": {},
+            "domain": "olark.com",
+            "doubleClick": true,
+            "enableServerIdentify": false,
+            "enhancedEcommerce": false,
+            "enhancedLinkAttribution": false,
+            "identifyCategory": "",
+            "identifyEventName": "",
+            "ignoredReferrers": "",
+            "includeSearch": false,
+            "metrics": {},
+            "mobileTrackingId": "YOUR_MOBILETRACKINGID_HERE",
+            "nameTracker": false,
+            "nonInteraction": true,
+            "optimize": "",
+            "protocolMappings": {},
+            "reportUncaughtExceptions": false,
+            "sampleRate": 100,
+            "sendUserId": true,
+            "setAllMappedProps": true,
+            "siteSpeedSampleRate": 1,
+            "trackCategorizedPages": true,
+            "trackNamedPages": true,
+            "trackingId": "YOUR_TRACKINGID_HERE",
+            "useGoogleAmpClientId": "",
+            "versionSettings": {
+                "version": "2.18.6",
+                "componentTypes": [
+                    "browser",
+                    "ios",
+                    "android",
+                    "server"
+                ]
+            },
+            "type": "browser",
+            "bundlingStatus": "bundled"
+        },
+        "Bing Ads": {
+            "tagId": "17506571",
+            "versionSettings": {
+                "version": "2.0.3",
+                "componentTypes": [
+                    "browser"
+                ]
+            },
+            "type": "browser",
+            "bundlingStatus": "bundled"
+        },
+        "Google AdWords New": {
+            "accountId": "YOUR_ACCOUNTID_HERE",
+            "clickConversions": [],
+            "conversionLinker": true,
+            "defaultPageConversion": "",
+            "disableAdPersonalization": false,
+            "pageLoadConversions": [],
+            "sendPageView": true,
+            "versionSettings": {
+                "version": "1.3.0",
+                "componentTypes": [
+                    "browser"
+                ]
+            },
+            "type": "browser",
+            "bundlingStatus": "bundled"
+        },
+        "Google Analytics 4 Web": {
+            "allowAdPersonalizationSignals": true,
+            "allowGoogleSignals": true,
+            "cookieDomain": "auto",
+            "cookieExpirationInSeconds": 63072000,
+            "cookieFlags": "",
+            "cookiePath": "",
+            "cookiePrefix": "",
+            "cookieUpdate": true,
+            "defaultAdsStorageConsentState": "granted",
+            "defaultAnalyticsStorageConsentState": "granted",
+            "enableConsentMode": false,
+            "measurementIDs": [
+                "G-82R22SW1PR"
+            ],
+            "pageView": true,
+            "waitTimeToUpdateConsentStage": 0,
+            "versionSettings": {
+                "componentTypes": []
+            }
+        }
+    },
+    "plan": {
+        "track": {
+            "__default": {
+                "enabled": true,
+                "integrations": {}
+            },
+            "Change Status": {
+                "enabled": false,
+                "integrations": {
+                    "HubSpot": false,
+                    "Visual Website Optimizer": false
+                }
+            },
+            "Narrow View Engaged": {
+                "enabled": true,
+                "integrations": {
+                    "HubSpot": false,
+                    "Visual Website Optimizer": false
+                }
+            },
+            "OPOPyyyy": {
+                "enabled": false,
+                "integrations": {}
+            },
+            "OPOPzzzz": {
+                "enabled": false,
+                "integrations": {}
+            },
+            "Sales Call Canceled": {
+                "enabled": true,
+                "integrations": {
+                    "Google Analytics": false,
+                    "Visual Website Optimizer": false
+                }
+            },
+            "Transcripts viewed individually": {
+                "enabled": true,
+                "integrations": {
+                    "HubSpot": false,
+                    "Visual Website Optimizer": false
+                }
+            }
+        },
+        "identify": {
+            "__default": {
+                "enabled": true
+            },
+            "Experiment: 11": {
+                "enabled": true
+            },
+            "Experiment: 2": {
+                "enabled": true
+            },
+            "Experiment: 20": {
+                "enabled": true
+            },
+            "Experiment: 21": {
+                "enabled": true
+            },
+            "Experiment: 22": {
+                "enabled": true
+            },
+            "Experiment: 28": {
+                "enabled": true
+            },
+            "Experiment: 29": {
+                "enabled": true
+            },
+            "Experiment: 3": {
+                "enabled": true
+            },
+            "Experiment: 33": {
+                "enabled": true
+            },
+            "Experiment: 36": {
+                "enabled": true
+            },
+            "Experiment: 37": {
+                "enabled": true
+            },
+            "Experiment: 39": {
+                "enabled": true
+            },
+            "Experiment: 4": {
+                "enabled": true
+            },
+            "Experiment: 50": {
+                "enabled": true
+            },
+            "Experiment: 55": {
+                "enabled": true
+            },
+            "Experiment: 6": {
+                "enabled": true
+            },
+            "Experiment: 60": {
+                "enabled": true
+            },
+            "Experiment: 69": {
+                "enabled": true
+            },
+            "Experiment: 72": {
+                "enabled": true
+            },
+            "Experiment: 76": {
+                "enabled": true
+            },
+            "Experiment: 80": {
+                "enabled": true
+            },
+            "Experiment: 83": {
+                "enabled": true
+            },
+            "Experiment: 92": {
+                "enabled": true
+            },
+            "accountId": {
+                "enabled": true
+            },
+            "created_at": {
+                "enabled": true
+            },
+            "firstName": {
+                "enabled": true
+            },
+            "industry": {
+                "enabled": true
+            },
+            "isWingify": {
+                "enabled": true
+            },
+            "lastName": {
+                "enabled": true
+            },
+            "planId": {
+                "enabled": true
+            },
+            "plan_level": {
+                "enabled": true
+            },
+            "raw_user_id": {
+                "enabled": true
+            },
+            "unsubscribed": {
+                "enabled": true
+            },
+            "user_last_name": {
+                "enabled": true
+            },
+            "visitorUsedPercentage": {
+                "enabled": true
+            }
+        },
+        "group": {
+            "__default": {
+                "enabled": true
+            }
+        }
+    },
+    "edgeFunction": {},
+    "analyticsNextEnabled": true,
+    "middlewareSettings": {},
+    "enabledMiddleware": {},
+    "metrics": {
+        "sampleRate": 0.1
+    },
+    "legacyVideoPluginsEnabled": false,
+    "remotePlugins": [
+        {
+            "name": "Google Analytics 4 Web",
+            "creationName": "Google Analytics 4 Web",
+            "libraryName": "google-analytics-4-webDestination",
+            "url": "https://cdn.segment.com/next-integrations/actions/google-analytics-4-web/93409b67c1badd09287b.js",
+            "settings": {
+                "allowAdPersonalizationSignals": true,
+                "allowGoogleSignals": true,
+                "cookieDomain": "auto",
+                "cookieExpirationInSeconds": 63072000,
+                "cookieFlags": "",
+                "cookiePath": "",
+                "cookiePrefix": "",
+                "cookieUpdate": true,
+                "defaultAdsStorageConsentState": "granted",
+                "defaultAnalyticsStorageConsentState": "granted",
+                "enableConsentMode": false,
+                "measurementID": "YOUR_MEASUREMENTID_HERE",
+                "pageView": true,
+                "waitTimeToUpdateConsentStage": 0,
+                "versionSettings": {
+                    "componentTypes": []
+                },
+                "subscriptions": [
+                    {
+                        "id": "n5QcBeACgXLMgyBSKmbRvE",
+                        "name": "Set Configuration Fields",
+                        "enabled": true,
+                        "partnerAction": "setConfigurationFields",
+                        "subscribe": "type = \"page\" or type = \"identify\"",
+                        "mapping": {}
+                    }
+                ]
+            }
+        }
+    ],
+    "autoInstrumentationSettings": {
+        "disableTraffic": false,
+        "sampleRate": 0
+    }
+}
