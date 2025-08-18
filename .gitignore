@@ -10,3 +10,6 @@ unduo/
 # Generated files from build process
 duo_map_cleaned.js
 duo_map_with_integrations.js
+
+# Configuration files
+example_config.js
