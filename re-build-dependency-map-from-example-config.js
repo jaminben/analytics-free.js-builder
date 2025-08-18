@@ -9,9 +9,12 @@ console.log('=== RE-BUILD DEPENDENCY MAP FROM EXAMPLE CONFIG ===\n');
 // Step 0: Always restore duo_map.js from scratch to prevent corruption
 console.log('🔄 Step 0: Restoring duo_map.js from scratch to prevent corruption...');
 
+// Get analytics.js file path from command line arguments or use default
+const analyticsJsPath = process.argv[2] || 'dependencies/analytics-free.js/analytics.js';
+
 try {
   // Run un-duo.js to get a fresh, clean duo_map.js
-  execSync('node un-duo.js analytics.js', { stdio: 'inherit' });
+  execSync(`node un-duo.js "${analyticsJsPath}"`, { stdio: 'inherit' });
   console.log('✅ Restored duo_map.js from scratch');
 } catch (error) {
   console.error('❌ Error restoring duo_map.js:', error.message);

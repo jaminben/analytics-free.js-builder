@@ -1,1 +1,12 @@
 dependencies/
+
+# Build artifacts
+build/
+duo_map*.js
+reduo-summary.txt
+unduo-summary.txt
+unduo/
+
+# Generated files from build process
+duo_map_cleaned.js
+duo_map_with_integrations.js
