@@ -2,7 +2,7 @@
 // Replace the placeholder values with your actual configuration
 // 
 // IMPORTANT: This is a template - do not commit your actual API keys or identifiers!
-// Copy this file to example_config.js and fill in your real values
+// Copy this file to example_config.json and fill in your real values
 
 {
     "_lastModified": "2025-08-01T10:04:22.245Z",

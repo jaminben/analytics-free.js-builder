@@ -2,14 +2,12 @@ dependencies/
 
 # Build artifacts
 build/
-duo_map*.js
-reduo-summary.txt
-unduo-summary.txt
-unduo/
 
-# Generated files from build process
-duo_map_cleaned.js
-duo_map_with_integrations.js
+# Generated files from build process (now in tmp/)
 
 # Configuration files
-example_config.js
+example_config.json
+
+# Temporary work directory (directory tracked, contents ignored)
+tmp/*
+!tmp/.gitignore

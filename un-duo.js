@@ -113,8 +113,12 @@ try {
 
 console.log(`🔍 Found ${moduleCount} modules`);
 
-// Create the unduo directory
-const unduoDir = 'unduo';
+// Create the tmp directory and unduo subdirectory
+const tmpDir = 'tmp';
+const unduoDir = path.join(tmpDir, 'unduo');
+if (!fs.existsSync(tmpDir)) {
+  fs.mkdirSync(tmpDir);
+}
 if (!fs.existsSync(unduoDir)) {
   fs.mkdirSync(unduoDir);
   console.log(`📁 Created directory: ${unduoDir}`);
@@ -152,7 +156,7 @@ const duoMap = ${JSON.stringify(duoMap, null, 2)};
 module.exports = duoMap;
 `;
 
-fs.writeFileSync('duo_map.js', duoMapContent);
+fs.writeFileSync(path.join(tmpDir, 'duo_map.js'), duoMapContent);
 console.log('  ✅ duo_map.js');
 
 // Create a summary file
@@ -177,7 +181,7 @@ Original file size: ${(content.length / 1024 / 1024).toFixed(2)} MB
 Extracted modules size: ${(JSON.stringify(duoMap).length / 1024 / 1024).toFixed(2)} MB
 `;
 
-fs.writeFileSync('unduo-summary.txt', summaryContent);
+fs.writeFileSync(path.join(tmpDir, 'unduo-summary.txt'), summaryContent);
 console.log('  ✅ unduo-summary.txt');
 
 // Show some statistics

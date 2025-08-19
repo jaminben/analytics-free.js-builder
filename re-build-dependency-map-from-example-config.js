@@ -21,23 +21,23 @@ try {
   process.exit(1);
 }
 
-// Step 1: Load example_config.js and duo_map.js
+// Step 1: Load example_config.json and duo_map.js
 console.log('\n📋 Step 1: Loading configuration files...');
 
-if (!fs.existsSync('example_config.js')) {
-  console.error('❌ example_config.js not found!');
+if (!fs.existsSync('example_config.json')) {
+  console.error('❌ example_config.json not found!');
   process.exit(1);
 }
 
-if (!fs.existsSync('duo_map.js')) {
-  console.error('❌ duo_map.js not found! Run un-duo.js first.');
+if (!fs.existsSync('tmp/duo_map.js')) {
+  console.error('❌ tmp/duo_map.js not found! Run un-duo.js first.');
   process.exit(1);
 }
 
-// Load the example config (file is JSON content with .js extension)
+// Load the example config (file is JSON content)
 let exampleConfig;
 try {
-  const cfgText = fs.readFileSync('example_config.js', 'utf8');
+  const cfgText = fs.readFileSync('example_config.json', 'utf8');
   const sanitized = cfgText
     // remove block comments /* ... */
     .replace(/\/\*[\s\S]*?\*\//g, '')
@@ -48,16 +48,16 @@ try {
     .trim();
   exampleConfig = JSON.parse(sanitized);
 } catch (err) {
-  console.error('❌ Failed to parse example_config.js as JSON:', err.message);
+  console.error('❌ Failed to parse example_config.json as JSON:', err.message);
   process.exit(1);
 }
 const integrationsToKeep = Object.keys(exampleConfig.integrations || {});
 
-console.log(`✅ Loaded example_config.js with ${integrationsToKeep.length} integrations:`);
+console.log(`✅ Loaded example_config.json with ${integrationsToKeep.length} integrations:`);
 integrationsToKeep.forEach(name => console.log(`   - ${name}`));
 
 // Load the duo map
-const duoMap = require('./duo_map.js');
+const duoMap = require('./tmp/duo_map.js');
 console.log(`✅ Loaded duo_map.js with ${Object.keys(duoMap).length} modules`);
 
 // Step 2: Edit module 3 to only include specified integrations
@@ -116,7 +116,7 @@ if (notFoundIntegrations.length > 0) {
 }
 
 if (Object.keys(newIntegrations).length === 0) {
-  console.error('❌ No valid integrations found! Check your example_config.js');
+  console.error('❌ No valid integrations found! Check your example_config.json');
   process.exit(1);
 }
 
@@ -224,11 +224,11 @@ const duoMap = ${JSON.stringify(duoMap, null, 2)};
 module.exports = duoMap;
 `;
 
-fs.writeFileSync('duo_map_cleaned.js', duoMapContent);
+fs.writeFileSync('tmp/duo_map_cleaned.js', duoMapContent);
 console.log('✅ Created duo_map_cleaned.js');
 
 // Update the original duo_map.js with the updated version
-fs.writeFileSync('duo_map.js', duoMapContent);
+fs.writeFileSync('tmp/duo_map.js', duoMapContent);
 console.log('✅ Updated duo_map.js');
 
 // Optional: run re-duo, unless skipped by env flag

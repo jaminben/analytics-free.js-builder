@@ -1,0 +1,4 @@
+# This file ensures the tmp directory is tracked by git
+# All contents will be ignored, but the directory structure remains
+*
+!.gitignore

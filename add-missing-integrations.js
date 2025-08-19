@@ -8,25 +8,25 @@ console.log('=== ADD MISSING INTEGRATIONS ===\n');
 // Step 1: Load the rebuilt dependency map
 console.log('📋 Step 1: Loading rebuilt dependency map...');
 
-if (!fs.existsSync('duo_map.js')) {
-  console.error('❌ duo_map.js not found! Run un-duo.js first.');
+if (!fs.existsSync('tmp/duo_map.js')) {
+  console.error('❌ tmp/duo_map.js not found! Run un-duo.js first.');
   process.exit(1);
 }
 
-const duoMap = require('./duo_map.js');
+const duoMap = require('./tmp/duo_map.js');
 console.log(`✅ Loaded dependency map with ${Object.keys(duoMap).length} modules`);
 
-// Step 2: Load example_config.js to see what integrations we want
+// Step 2: Load example_config.json to see what integrations we want
 console.log('\n📋 Step 2: Loading example configuration...');
 
-if (!fs.existsSync('example_config.js')) {
-  console.error('❌ example_config.js not found!');
+if (!fs.existsSync('example_config.json')) {
+  console.error('❌ example_config.json not found!');
   process.exit(1);
 }
 
 let exampleConfig;
 try {
-  const cfgText = fs.readFileSync('example_config.js', 'utf8');
+  const cfgText = fs.readFileSync('example_config.json', 'utf8');
   const sanitized = cfgText
     .replace(/\/\*[\s\S]*?\*\//g, '')
     .replace(/(^|\s)\/\/.*$/gm, '$1')
@@ -34,7 +34,7 @@ try {
     .trim();
   exampleConfig = JSON.parse(sanitized);
 } catch (err) {
-  console.error('❌ Failed to parse example_config.js:', err.message);
+  console.error('❌ Failed to parse example_config.json:', err.message);
   process.exit(1);
 }
 
@@ -360,8 +360,8 @@ const duoMap = ${JSON.stringify(duoMap, null, 2)};
 module.exports = duoMap;
 `;
 
-  fs.writeFileSync('duo_map_with_integrations.js', updatedDuoMapContent);
-  console.log('✅ Created duo_map_with_integrations.js');
+  fs.writeFileSync('tmp/duo_map_with_integrations.js', updatedDuoMapContent);
+console.log('✅ Created duo_map_with_integrations.js');
   
   console.log(`\n📊 Final Summary:`);
   console.log(`   Original modules: ${Object.keys(duoMap).length - Object.keys(newModules).length}`);

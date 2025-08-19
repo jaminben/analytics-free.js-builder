@@ -6,8 +6,8 @@ const path = require('path');
 console.log('=== RE-DUO: REBUILDING ANALYTICS.JS FROM EXTRACTED MODULES ===\n');
 
 // Check if required files exist
-const duoMapFile = process.argv[2] || 'duo_map.js';
-const unduoDir = 'unduo';
+const duoMapFile = process.argv[2] || 'tmp/duo_map.js';
+const unduoDir = 'tmp/unduo';
 
 if (!fs.existsSync(duoMapFile)) {
   console.error(`❌ Dependency map not found: ${duoMapFile}`);
@@ -163,7 +163,7 @@ ${originalContent ? `Size comparison:
 - Difference: ${((rebuiltContent.length - originalContent.length) / 1024 / 1024).toFixed(2)} MB` : ''}
 `;
 
-fs.writeFileSync('reduo-summary.txt', rebuildSummary);
+fs.writeFileSync('tmp/reduo-summary.txt', rebuildSummary);
 console.log('📝 Summary saved to reduo-summary.txt');
 
 // Test if the rebuilt file is valid
